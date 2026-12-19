@@ -385,7 +385,7 @@ SELECT
     THEN replace(split_part(lower(trim(u.email)), '@', 1), '.', '') || '@gmail.com'
     ELSE lower(trim(u.email))
   END AS canonical_email,
-  encode(digest(
+  encode(extensions.digest(
     CASE 
       WHEN split_part(lower(trim(u.email)), '@', 2) IN ('gmail.com', 'googlemail.com')
       THEN replace(split_part(lower(trim(u.email)), '@', 1), '.', '') || '@gmail.com'
