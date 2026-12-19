@@ -153,17 +153,17 @@ export default async function StudentHomePage() {
   const secondaryLessons = lessons.slice(1);
 
   return (
-    <div className="space-y-6 p-4 sm:p-6 pb-24 sm:pb-12 max-w-4xl mx-auto">
+    <div className="space-y-6 p-4 sm:p-6 max-w-4xl mx-auto">
       {/* ── 1. Telemetry & Welcome Banner ─────────────────────────── */}
-      <section className="relative overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm">
+      <section className="relative overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xs">
         {/* Subtle engineering grid accent */}
-        <div className="pointer-events-none absolute inset-0 bg-tech-grid opacity-30" />
+        <div className="pointer-events-none absolute inset-0 bg-tech-grid opacity-25" />
 
         <div className="relative space-y-4">
           {/* Top Status Strip */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3">
             <div className="flex items-center gap-2">
-              <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                 Enrollment Active
               </span>
@@ -204,7 +204,7 @@ export default async function StudentHomePage() {
               <div className="flex items-center gap-2 rounded-xl border border-border/80 bg-muted/30 px-3 py-2 text-xs">
                 <Video className="h-4 w-4 text-primary" />
                 <div>
-                  <div className="font-mono font-black text-foreground">
+                  <div className="font-mono font-black text-foreground tabular-nums">
                     {lessons.length}
                   </div>
                   <div className="text-[9px] uppercase tracking-wider text-muted-foreground">
@@ -219,7 +219,7 @@ export default async function StudentHomePage() {
               >
                 <FileText className="h-4 w-4 text-primary" />
                 <div>
-                  <div className="font-mono font-black text-foreground">
+                  <div className="font-mono font-black text-foreground tabular-nums">
                     {recentNotes.length}
                   </div>
                   <div className="text-[9px] uppercase tracking-wider text-muted-foreground">
@@ -231,7 +231,7 @@ export default async function StudentHomePage() {
               <div className="flex items-center gap-2 rounded-xl border border-border/80 bg-muted/30 px-3 py-2 text-xs">
                 <Bell className="h-4 w-4 text-primary" />
                 <div>
-                  <div className="font-mono font-black text-foreground">
+                  <div className="font-mono font-black text-foreground tabular-nums">
                     {recentAnnouncements.length}
                   </div>
                   <div className="text-[9px] uppercase tracking-wider text-muted-foreground">
@@ -264,8 +264,8 @@ export default async function StudentHomePage() {
           </div>
 
           <div className="group relative overflow-hidden rounded-2xl border border-primary/40 bg-card shadow-md transition-all hover:border-primary hover:shadow-lg">
-            {/* Top Amber Status Bar */}
-            <div className="h-1 w-full bg-gradient-to-r from-primary via-amber-500 to-primary" />
+            {/* Top Emerald Status Bar */}
+            <div className="h-1 w-full bg-gradient-to-r from-primary via-emerald-400 to-primary" />
 
             <div className="grid sm:grid-cols-5 gap-0">
               {/* Cinematic Thumbnail Preview (2 cols) */}
@@ -284,10 +284,9 @@ export default async function StudentHomePage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
-                {/* Pulsing Play Button */}
+                {/* Calm Interactive Play Button */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xl transition-all duration-300 group-hover:scale-110">
-                    <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-25" />
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xl transition-transform duration-200 group-hover:scale-110">
                     <Play className="h-6 w-6 fill-current ml-0.5" />
                   </div>
                 </div>
@@ -432,7 +431,7 @@ export default async function StudentHomePage() {
               <Link
                 key={note.id}
                 href={`/home/notes/${note.id}`}
-                className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-md"
+                className="tactile-card group flex flex-col justify-between rounded-2xl border border-border bg-card p-4 shadow-xs hover:border-primary/50"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">

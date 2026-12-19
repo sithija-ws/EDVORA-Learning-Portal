@@ -5,8 +5,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { ShieldCheck, LogOut } from "lucide-react";
+import { ShieldCheck, LogOut, User } from "lucide-react";
 import { logout } from "@/actions/auth";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 export function AdminNav() {
   return (
@@ -43,6 +44,15 @@ export function AdminNav() {
 
         {/* User Actions */}
         <div className="flex items-center gap-2">
+          <Link
+            href="/admin/dashboard/profile"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border/60 bg-background px-2.5 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:bg-muted/60 hover:text-foreground"
+            title="Administrator Profile"
+          >
+            <User className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Profile</span>
+          </Link>
+          <ThemeToggle />
           <form action={logout}>
             <input type="hidden" name="portal" value="admin" />
             <button

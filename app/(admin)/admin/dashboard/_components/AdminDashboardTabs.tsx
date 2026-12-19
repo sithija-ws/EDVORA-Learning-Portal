@@ -244,113 +244,79 @@ export function AdminDashboardTabs({
         </div>
       )}
 
-      {/* Navigation Tabs */}
-      <div className="flex flex-wrap items-center gap-1.5 border-b border-border/80 pb-2">
-        <button
-          onClick={() => setActiveTab("overview")}
-          className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
-            activeTab === "overview"
-              ? "bg-primary text-primary-foreground shadow-sm"
-              : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-          }`}
-        >
-          <TrendingUp className="h-3.5 w-3.5" />
-          <span>Overview</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab("applications")}
-          className={`relative flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
-            activeTab === "applications"
-              ? "bg-primary text-primary-foreground shadow-sm"
-              : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-          }`}
-        >
-          <Clock className="h-3.5 w-3.5" />
-          <span>Applications</span>
-          {initialMetrics?.pendingApplications ? (
-            <span className="ml-1 rounded-full bg-amber-500 px-1.5 py-0.2 text-[10px] font-bold text-white">
-              {initialMetrics.pendingApplications}
-            </span>
-          ) : null}
-        </button>
-
-        <button
-          onClick={() => setActiveTab("teachers")}
-          className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
-            activeTab === "teachers"
-              ? "bg-primary text-primary-foreground shadow-sm"
-              : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-          }`}
-        >
-          <Building2 className="h-3.5 w-3.5" />
-          <span>Workspaces</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab("subscriptions")}
-          className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
-            activeTab === "subscriptions"
-              ? "bg-primary text-primary-foreground shadow-sm"
-              : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-          }`}
-        >
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>Subscriptions</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab("payments")}
-          className={`relative flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
-            activeTab === "payments"
-              ? "bg-primary text-primary-foreground shadow-sm"
-              : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-          }`}
-        >
-          <CreditCard className="h-3.5 w-3.5" />
-          <span>Bank Payments</span>
-          {initialMetrics?.pendingPayments ? (
-            <span className="ml-1 rounded-full bg-amber-500 px-1.5 py-0.2 text-[10px] font-bold text-white">
-              {initialMetrics.pendingPayments}
-            </span>
-          ) : null}
-        </button>
-
-        <button
-          onClick={() => setActiveTab("settings")}
-          className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
-            activeTab === "settings"
-              ? "bg-primary text-primary-foreground shadow-sm"
-              : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-          }`}
-        >
-          <Settings className="h-3.5 w-3.5" />
-          <span>Catalog & Quotas</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab("audit")}
-          className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
-            activeTab === "audit"
-              ? "bg-primary text-primary-foreground shadow-sm"
-              : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-          }`}
-        >
-          <History className="h-3.5 w-3.5" />
-          <span>Audit Log</span>
-        </button>
+      {/* Navigation Tabs (Horizontally scrollable ARIA tablist) */}
+      <div
+        role="tablist"
+        aria-label="Platform administration sections"
+        className="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-border/80 pb-2.5"
+      >
+        {(
+          [
+            { id: "overview", label: "Overview", icon: TrendingUp },
+            {
+              id: "applications",
+              label: "Applications",
+              icon: Clock,
+              badge: initialMetrics?.pendingApplications || 0,
+            },
+            { id: "teachers", label: "Workspaces", icon: Building2 },
+            { id: "subscriptions", label: "Subscriptions", icon: Sparkles },
+            {
+              id: "payments",
+              label: "Bank Payments",
+              icon: CreditCard,
+              badge: initialMetrics?.pendingPayments || 0,
+            },
+            { id: "settings", label: "Catalog & Quotas", icon: Settings },
+            { id: "audit", label: "Audit Log", icon: History },
+          ] as const
+        ).map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          const badgeCount = "badge" in tab ? tab.badge : 0;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex shrink-0 cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                isActive
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5" />
+              <span>{tab.label}</span>
+              {badgeCount > 0 && (
+                <span
+                  className={`ml-0.5 rounded-full px-1.5 py-0.2 font-mono text-[10px] font-bold tabular-nums ${
+                    isActive
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "bg-amber-500 text-white"
+                  }`}
+                >
+                  {badgeCount}
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
 
       {/* ──────────────── TAB: OVERVIEW ──────────────── */}
       {activeTab === "overview" && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-xs">
               <div className="flex items-center justify-between text-muted-foreground">
                 <span className="text-xs font-bold uppercase tracking-wider">Tuition Teachers</span>
-                <Users className="h-4 w-4 text-primary" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Users className="h-4 w-4" />
+                </span>
               </div>
-              <div className="mt-3 text-3xl font-black text-foreground">
+              <div className="mt-3 text-3xl font-black text-foreground tabular-nums">
                 {initialMetrics?.totalTeachers ?? 0}
               </div>
               <p className="mt-1 text-[11px] text-muted-foreground">
@@ -358,25 +324,33 @@ export function AdminDashboardTabs({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm">
+            <button
+              type="button"
+              onClick={() => setActiveTab("applications")}
+              className="tactile-card text-left rounded-2xl border border-border/80 bg-card p-5 shadow-xs hover:border-amber-500/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               <div className="flex items-center justify-between text-muted-foreground">
                 <span className="text-xs font-bold uppercase tracking-wider">Pending Applications</span>
-                <Clock className="h-4 w-4 text-amber-500" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                  <Clock className="h-4 w-4" />
+                </span>
               </div>
-              <div className="mt-3 text-3xl font-black text-amber-600 dark:text-amber-400">
+              <div className="mt-3 text-3xl font-black text-amber-600 dark:text-amber-400 tabular-nums">
                 {initialMetrics?.pendingApplications ?? 0}
               </div>
               <p className="mt-1 text-[11px] text-muted-foreground">
-                Awaiting manual identity review
+                Awaiting manual identity review &rarr;
               </p>
-            </div>
+            </button>
 
-            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-xs">
               <div className="flex items-center justify-between text-muted-foreground">
                 <span className="text-xs font-bold uppercase tracking-wider">Active Students</span>
-                <Users className="h-4 w-4 text-primary" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Users className="h-4 w-4" />
+                </span>
               </div>
-              <div className="mt-3 text-3xl font-black text-foreground">
+              <div className="mt-3 text-3xl font-black text-foreground tabular-nums">
                 {initialMetrics?.activeStudents ?? 0}
               </div>
               <p className="mt-1 text-[11px] text-muted-foreground">
@@ -384,12 +358,14 @@ export function AdminDashboardTabs({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-xs">
               <div className="flex items-center justify-between text-muted-foreground">
                 <span className="text-xs font-bold uppercase tracking-wider">Active Subscriptions</span>
-                <Sparkles className="h-4 w-4 text-primary" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Sparkles className="h-4 w-4" />
+                </span>
               </div>
-              <div className="mt-3 text-3xl font-black text-foreground">
+              <div className="mt-3 text-3xl font-black text-foreground tabular-nums">
                 {initialMetrics?.activeSubscriptions ?? 0}
               </div>
               <p className="mt-1 text-[11px] text-muted-foreground">
@@ -397,25 +373,33 @@ export function AdminDashboardTabs({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm">
+            <button
+              type="button"
+              onClick={() => setActiveTab("payments")}
+              className="tactile-card text-left rounded-2xl border border-border/80 bg-card p-5 shadow-xs hover:border-amber-500/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               <div className="flex items-center justify-between text-muted-foreground">
                 <span className="text-xs font-bold uppercase tracking-wider">Pending Bank Slips</span>
-                <CreditCard className="h-4 w-4 text-amber-500" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                  <CreditCard className="h-4 w-4" />
+                </span>
               </div>
-              <div className="mt-3 text-3xl font-black text-amber-600 dark:text-amber-400">
+              <div className="mt-3 text-3xl font-black text-amber-600 dark:text-amber-400 tabular-nums">
                 {initialMetrics?.pendingPayments ?? 0}
               </div>
               <p className="mt-1 text-[11px] text-muted-foreground">
-                Bank transfer proofs awaiting verification
+                Bank transfer proofs awaiting verification &rarr;
               </p>
-            </div>
+            </button>
 
-            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-xs">
               <div className="flex items-center justify-between text-muted-foreground">
                 <span className="text-xs font-bold uppercase tracking-wider">Monthly MRR</span>
-                <TrendingUp className="h-4 w-4 text-primary" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <TrendingUp className="h-4 w-4" />
+                </span>
               </div>
-              <div className="mt-3 text-3xl font-black text-foreground">
+              <div className="mt-3 text-3xl font-black text-foreground tabular-nums">
                 LKR {(initialMetrics?.totalMonthlyRevenueLkr ?? 0).toLocaleString()}
               </div>
               <p className="mt-1 text-[11px] text-muted-foreground">

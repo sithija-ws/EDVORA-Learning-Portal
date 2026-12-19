@@ -40,7 +40,7 @@ export function NoteCard({
   showActions = true,
 }: NoteCardProps) {
   return (
-    <div className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-md">
+    <div className="tactile-card group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card shadow-xs hover:border-primary/50">
       {/* Top Card Body */}
       <div className="p-5 space-y-3">
         {/* Header with PDF emblem and size */}
@@ -77,7 +77,7 @@ export function NoteCard({
         {/* Batch assignment tags */}
         {batches.length > 0 && (
           <div className="flex flex-wrap gap-1 pt-1">
-            {batches.map((b) => (
+            {batches.slice(0, 3).map((b) => (
               <Badge
                 key={b.id}
                 variant="outline"
@@ -86,6 +86,14 @@ export function NoteCard({
                 {b.name}
               </Badge>
             ))}
+            {batches.length > 3 && (
+              <Badge
+                variant="outline"
+                className="text-[9px] font-mono font-semibold text-muted-foreground"
+              >
+                +{batches.length - 3}
+              </Badge>
+            )}
           </div>
         )}
       </div>

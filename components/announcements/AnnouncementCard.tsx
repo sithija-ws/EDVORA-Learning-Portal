@@ -35,10 +35,10 @@ export function AnnouncementCard({
 
   return (
     <div
-      className={`group relative flex flex-col gap-3 overflow-hidden rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 ${
+      className={`tactile-card group relative flex flex-col gap-3 overflow-hidden rounded-2xl border p-4 ${
         isPinned
           ? "border-primary/40 bg-primary/5 shadow-xs"
-          : "border-border bg-card hover:border-primary/20 hover:shadow-xs"
+          : "border-border bg-card hover:border-primary/25"
       }`}
     >
       {/* Pinned accent stripe */}
@@ -81,7 +81,7 @@ export function AnnouncementCard({
       {/* Batch tags */}
       {displayBatches.length > 0 && (
         <div className="flex flex-wrap gap-1 pl-1">
-          {displayBatches.map((b) => (
+          {displayBatches.slice(0, 3).map((b) => (
             <span
               key={b.id}
               className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground"
@@ -89,6 +89,11 @@ export function AnnouncementCard({
               {b.name}
             </span>
           ))}
+          {displayBatches.length > 3 && (
+            <span className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground">
+              +{displayBatches.length - 3}
+            </span>
+          )}
         </div>
       )}
 

@@ -13,7 +13,7 @@ interface BatchCardProps {
 
 export function BatchCard({ batch }: BatchCardProps) {
   return (
-    <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-md">
+    <div className="tactile-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card shadow-xs hover:border-primary/50">
       {/* Accent stripe top */}
       <div
         className={`h-1 w-full ${
@@ -59,7 +59,7 @@ export function BatchCard({ batch }: BatchCardProps) {
 
       {/* Footer Strip */}
       <div className="flex items-center justify-between border-t border-border/60 bg-muted/20 px-5 py-3">
-        <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-muted-foreground">
+        <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-muted-foreground tabular-nums">
           <Users className="h-3.5 w-3.5 text-primary" />
           <span>
             {batch.student_count !== undefined

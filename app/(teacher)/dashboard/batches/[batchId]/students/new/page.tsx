@@ -7,6 +7,7 @@ import { createServerClient } from "@/lib/supabase/server";
 import { requireTenantContext } from "@/lib/auth/tenant";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { StudentForm } from "@/components/students/StudentForm";
+import { AcademyShareCard } from "@/components/profile/AcademyShareCard";
 import type { Batch } from "@/types";
 
 export const instant = false;
@@ -54,8 +55,14 @@ export default async function NewStudentPage({ params }: NewStudentPageProps) {
         backHref={`/dashboard/batches/${batchId}`}
       />
 
-      <div className="p-4 sm:p-6">
-        <div className="rounded-xl border bg-card p-6 shadow-xs">
+      <div className="p-4 sm:p-6 space-y-5">
+        <AcademyShareCard
+          academyName={tenant.tenantName}
+          academyCode={tenant.tenantSlug}
+          compact
+        />
+
+        <div className="rounded-2xl border bg-card p-6 shadow-xs">
           <StudentForm
             batches={batches}
             preSelectedBatchId={batchId}

@@ -6,6 +6,7 @@ import React from "react";
 import Link from "next/link";
 import { BookOpen, Building2, CheckCircle2, GraduationCap, ShieldCheck, Users } from "lucide-react";
 import { CreditsFooter } from "@/components/layout/CreditsFooter";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 interface AuthShellProps {
   variant: "student" | "teacher";
@@ -164,12 +165,15 @@ export function AuthShell({ variant, title, subtitle, badgeText, children }: Aut
             <img src="/logo.png" alt="Edvora" className="h-8 w-8 object-contain" />
             <span className="text-base font-black tracking-tight text-foreground">Edvora</span>
           </Link>
-          <Link
-            href="/login"
-            className="text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
-          >
-            All Portals
-          </Link>
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/login"
+              className="text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
+            >
+              All Portals
+            </Link>
+            <ThemeToggle />
+          </div>
         </div>
 
         {/* Center Form Container */}

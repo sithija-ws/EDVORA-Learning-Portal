@@ -123,27 +123,39 @@ export function SubscriptionPaymentForm({
         <Label className="text-xs font-bold text-foreground uppercase tracking-wide block mb-3">
           Select Subscription Plan
         </Label>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div
+          role="radiogroup"
+          aria-label="Subscription plans"
+          className="grid grid-cols-1 md:grid-cols-3 gap-3.5"
+        >
           {PLANS.map((plan) => {
             const isSelected = selectedPlanCode === plan.code;
             return (
-              <div
+              <button
                 key={plan.code}
+                type="button"
+                role="radio"
+                aria-checked={isSelected}
                 onClick={() => setSelectedPlanCode(plan.code)}
-                className={`relative flex flex-col justify-between rounded-2xl border p-4 cursor-pointer transition-all ${
+                className={`relative flex flex-col justify-between rounded-2xl border p-4 text-left cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   isSelected
-                    ? "border-primary bg-primary/5 shadow-sm ring-2 ring-primary/20"
+                    ? "border-primary bg-primary/6 shadow-sm ring-2 ring-primary/20"
                     : "border-border bg-card hover:border-primary/40"
                 }`}
               >
                 {plan.popular && (
-                  <span className="absolute -top-2.5 right-4 rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-bold text-primary-foreground">
+                  <span className="absolute -top-2.5 right-4 rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-bold text-primary-foreground shadow-xs">
                     Recommended
                   </span>
                 )}
                 <div>
-                  <div className="text-sm font-bold text-foreground">{plan.name}</div>
-                  <div className="mt-1 text-2xl font-black text-foreground">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-bold text-foreground">{plan.name}</span>
+                    {isSelected && (
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />
+                    )}
+                  </div>
+                  <div className="mt-1.5 text-2xl font-black text-foreground tabular-nums">
                     LKR {plan.priceLkr.toLocaleString()}
                     <span className="text-xs font-normal text-muted-foreground">/mo</span>
                   </div>
@@ -151,7 +163,7 @@ export function SubscriptionPaymentForm({
                     {plan.description}
                   </p>
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>

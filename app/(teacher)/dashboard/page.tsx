@@ -10,6 +10,7 @@ import { requireTenantContext } from "@/lib/auth/tenant";
 import { BatchCard } from "@/components/batches/BatchCard";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { TrialBanner } from "@/components/subscription/TrialBanner";
+import { AcademyShareCard } from "@/components/profile/AcademyShareCard";
 import type { Batch } from "@/types";
 
 export const instant = false;
@@ -85,7 +86,13 @@ export default async function TeacherDashboardPage() {
         }
       />
 
-      <div className="p-4 sm:p-6 space-y-8">
+      <div className="p-4 sm:p-6 space-y-6">
+        <AcademyShareCard
+          academyName={tenant.tenantName}
+          academyCode={tenant.tenantSlug}
+          compact
+        />
+
         <TrialBanner
           isTrial={tenant.isTrial}
           trialEndsAt={tenant.trialEndsAt}
@@ -95,24 +102,23 @@ export default async function TeacherDashboardPage() {
         />
 
         {/* ── Stats Row ───────────────────────────────────────────── */}
-        <div className="grid grid-cols-3 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
           {STATS.map(({ label, value, icon: Icon }) => (
             <div
               key={label}
-              className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 shadow-sm"
+              className="flex items-center justify-between sm:flex-col sm:items-start gap-3 rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs"
             >
-              <div className="flex items-center gap-1.5 text-muted-foreground">
-                <Icon className="h-4 w-4 text-primary" />
-                <span className="text-[11px] font-semibold uppercase tracking-wide hidden sm:inline">
+              <div className="flex items-center gap-2.5 text-muted-foreground">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Icon className="h-4 w-4" />
+                </span>
+                <span className="text-xs font-bold uppercase tracking-wider">
                   {label}
                 </span>
               </div>
-              <div className="text-3xl font-black tracking-tight text-foreground">
+              <div className="text-2xl sm:text-3xl font-black tracking-tight text-foreground tabular-nums">
                 {value}
               </div>
-              <span className="text-[11px] font-semibold text-muted-foreground sm:hidden">
-                {label}
-              </span>
             </div>
           ))}
         </div>

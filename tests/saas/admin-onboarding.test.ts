@@ -28,6 +28,7 @@ import {
   verifyPaymentSlipSchema,
 } from "../../lib/validators/admin.ts";
 import { registerTeacherSchema } from "../../lib/validators/auth.ts";
+import { updateProfileSchema, changePasswordSchema } from "../../lib/validators/profile.ts";
 import { canonicalizeEmail, getCanonicalEmailHash } from "../../lib/auth/canonical.ts";
 
 describe("Phase 4A: Migration 00020 SQL Integrity & Safety Contracts", () => {
@@ -360,5 +361,112 @@ describe("Phase 4A: Portal Route & Middleware Redirection Contracts", () => {
       middlewareSource.includes("c.value.trim().length > 0"),
       "hasAuthCookie must ignore empty/deleted auth cookies"
     );
+  });
+});
+
+describe("Self-Service Profile & Teacher Academy Code Visibility Contracts", () => {
+  it("updateProfileSchema validates display name and optional phone safely", () => {
+    const valid = updateProfileSchema.safeParse({
+      fullName: "  Nimal Perera  ",
+      phone: " 0771234567 ",
+    });
+    assert.equal(valid.success, true);
+    if (valid.success) {
+      assert.equal(valid.data.fullName, "Nimal Perera");
+      assert.equal(valid.data.phone, "0771234567");
+    }
+
+    const blankPhone = updateProfileSchema.safeParse({
+      fullName: "Sithija",
+      phone: "",
+    });
+    assert.equal(blankPhone.success, true);
+
+    const shortName = updateProfileSchema.safeParse({
+      fullName: "A",
+      phone: "",
+    });
+    assert.equal(shortName.success, false);
+
+    const longPhone = updateProfileSchema.safeParse({
+      fullName: "Valid Name",
+      phone: "1".repeat(21),
+    });
+    assert.equal(longPhone.success, false);
+  });
+
+  it("changePasswordSchema requires verification, minimum length, matching confirmation, and distinct new password", () => {
+    const valid = changePasswordSchema.safeParse({
+      currentPassword: "OldPassword#1",
+      newPassword: "NewPassword#2",
+      confirmPassword: "NewPassword#2",
+    });
+    assert.equal(valid.success, true);
+
+    const mismatch = changePasswordSchema.safeParse({
+      currentPassword: "OldPassword#1",
+      newPassword: "NewPassword#2",
+      confirmPassword: "Different#3",
+    });
+    assert.equal(mismatch.success, false);
+
+    const reused = changePasswordSchema.safeParse({
+      currentPassword: "SamePassword#1",
+      newPassword: "SamePassword#1",
+      confirmPassword: "SamePassword#1",
+    });
+    assert.equal(reused.success, false);
+
+    const tooShort = changePasswordSchema.safeParse({
+      currentPassword: "OldPassword#1",
+      newPassword: "short",
+      confirmPassword: "short",
+    });
+    assert.equal(tooShort.success, false);
+  });
+
+  it("actions/profile.ts enforces auth.uid() scoping, password re-auth, and never mutates role or active status", () => {
+    const source = fs.readFileSync(
+      path.resolve(process.cwd(), "actions/profile.ts"),
+      "utf-8"
+    );
+
+    assert.ok(source.includes("supabase.auth.getUser()"), "Profile actions must verify user session");
+    assert.ok(source.includes('.eq("id", user.id)'), "Profile update must scope strictly to user.id");
+    assert.ok(source.includes("signInWithPassword"), "Password update must verify current password first");
+    assert.ok(source.includes("auth.updateUser"), "Password update must invoke Supabase updateUser");
+    assert.ok(!source.includes("role:"), "Self-service profile update must never assign role");
+    assert.ok(!source.includes("is_active:"), "Self-service profile update must never mutate is_active");
+    assert.ok(!source.includes("batch_id:"), "Self-service profile update must never mutate batch_id");
+  });
+
+  it("All three portals provide Profile routes and Teacher surfaces AcademyShareCard", () => {
+    const requiredPages = [
+      "app/(teacher)/dashboard/profile/page.tsx",
+      "app/(student)/home/profile/page.tsx",
+      "app/(admin)/admin/dashboard/profile/page.tsx",
+    ];
+    for (const relPath of requiredPages) {
+      const fullPath = path.resolve(process.cwd(), relPath);
+      assert.ok(fs.existsSync(fullPath), `${relPath} must exist`);
+      const content = fs.readFileSync(fullPath, "utf-8");
+      assert.ok(
+        content.includes("export const instant = false;"),
+        `${relPath} must opt out of Next 16 instant prerendering`
+      );
+    }
+
+    const teacherPagesWithCode = [
+      "app/(teacher)/dashboard/page.tsx",
+      "app/(teacher)/dashboard/profile/page.tsx",
+      "app/(teacher)/dashboard/batches/[batchId]/students/new/page.tsx",
+    ];
+    for (const relPath of teacherPagesWithCode) {
+      const content = fs.readFileSync(path.resolve(process.cwd(), relPath), "utf-8");
+      assert.ok(
+        content.includes("AcademyShareCard"),
+        `${relPath} must surface AcademyShareCard for teachers`
+      );
+    }
   });
 });

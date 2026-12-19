@@ -7,8 +7,9 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, BookOpen, Bell, LogOut, FileText } from "lucide-react";
+import { Home, BookOpen, Bell, LogOut, FileText, User } from "lucide-react";
 import { logout } from "@/actions/auth";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 const NAV_ITEMS = [
   { href: "/home", label: "Home", icon: Home, exact: true },
@@ -76,16 +77,31 @@ export function StudentNav() {
           </nav>
 
           {/* User Sign Out */}
-          <form action={logout}>
-            <input type="hidden" name="portal" value="student" />
-            <button
-              type="submit"
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-border/60 bg-background px-3 text-xs font-semibold text-muted-foreground transition-all hover:border-destructive/40 hover:bg-destructive/5 hover:text-destructive active:scale-95"
+          <div className="flex items-center gap-2">
+            <Link
+              href="/home/profile"
+              className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
+                pathname.startsWith("/home/profile")
+                  ? "border-primary/40 bg-primary/10 text-primary"
+                  : "border-border/60 bg-background text-muted-foreground hover:border-primary/40 hover:bg-muted/60 hover:text-foreground"
+              }`}
+              title="My Profile"
             >
-              <LogOut className="h-3.5 w-3.5" />
-              <span>Sign out</span>
-            </button>
-          </form>
+              <User className="h-3.5 w-3.5" />
+              <span>Profile</span>
+            </Link>
+            <ThemeToggle />
+            <form action={logout}>
+              <input type="hidden" name="portal" value="student" />
+              <button
+                type="submit"
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-border/60 bg-background px-3 text-xs font-semibold text-muted-foreground transition-all hover:border-destructive/40 hover:bg-destructive/5 hover:text-destructive active:scale-95"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                <span>Sign out</span>
+              </button>
+            </form>
+          </div>
         </div>
       </header>
 
@@ -105,16 +121,31 @@ export function StudentNav() {
             </div>
           </Link>
 
-          <form action={logout}>
-            <input type="hidden" name="portal" value="student" />
-            <button
-              type="submit"
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-border/50 text-muted-foreground hover:text-destructive transition-colors"
-              aria-label="Sign out"
+          <div className="flex items-center gap-1.5">
+            <Link
+              href="/home/profile"
+              className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
+                pathname.startsWith("/home/profile")
+                  ? "border-primary/40 bg-primary/10 text-primary"
+                  : "border-border/50 text-muted-foreground hover:text-foreground"
+              }`}
+              aria-label="My Profile"
+              title="My Profile"
             >
-              <LogOut className="h-3.5 w-3.5" />
-            </button>
-          </form>
+              <User className="h-3.5 w-3.5" />
+            </Link>
+            <ThemeToggle />
+            <form action={logout}>
+              <input type="hidden" name="portal" value="student" />
+              <button
+                type="submit"
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-border/50 text-muted-foreground hover:text-destructive transition-colors"
+                aria-label="Sign out"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+              </button>
+            </form>
+          </div>
         </div>
       </header>
 

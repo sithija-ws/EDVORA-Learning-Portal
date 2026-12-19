@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,6 +39,12 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -50,15 +56,13 @@
 
 /*
   ═══════════════════════════════════════════════════════════════
-  EDVORA Design System — High-Precision Engineering Palette
+  EDVORA Design System — Perceptual OKLCH 60-30-10 Palette
   
-  Philosophy:
-  - Human, tactile, precision-engineered.
-  - Zero AI clichés (no neon purples, no generic cyan/violet gradients).
-  - High scannability, reduced eye strain, crisp mathematical contrast.
-  - 60% Crisp Graphite Slate / Technical Paper Canvas
-  - 30% Structural Charcoal / Clean Borders
-  - 10% Solar Amber (#D97706 / #EA580C) with Telemetry Emerald (#10B981)
+  - 60% Neutral Canvas: Warm titanium (light) / Deep graphite (dark)
+  - 30% Structural Surfaces & Borders: Elevated cards, crisp 1px hairlines
+  - 10% Role-Tuned Semantic Accents:
+      * Instructor & Admin: Solar Amber (#D97706)
+      * Student Classroom (.portal-student): Telemetry Emerald (#10B981)
   ═══════════════════════════════════════════════════════════════
 */
 
@@ -68,37 +72,45 @@
   --foreground:        oklch(0.16 0.02 260);    /* Deep graphite charcoal */
 
   /* ── Cards & Surfaces ──────────────────────────────────── */
-  --card:              oklch(1 0 0);            /* Pure card surface */
+  --card:              oklch(1 0 0);
   --card-foreground:   oklch(0.16 0.02 260);
   --popover:           oklch(1 0 0);
   --popover-foreground: oklch(0.16 0.02 260);
 
-  /* ── Primary — Electric Solar Amber ─────────────────────── */
-  --primary:           oklch(0.66 0.19 48);     /* #D97706 rich technical amber */
-  --primary-foreground: oklch(0.99 0.005 80);   /* Pure contrast white */
+  /* ── Primary — Solar Amber (Teacher / Admin) ───────────── */
+  --primary:           oklch(0.64 0.19 48);     /* Accessible rich amber */
+  --primary-foreground: oklch(0.99 0.005 80);
+
+  /* ── Semantic Status Tokens (WCAG AA tuned) ─────────────── */
+  --success:           oklch(0.55 0.16 155);
+  --success-foreground: oklch(0.99 0.005 155);
+  --warning:           oklch(0.68 0.17 65);
+  --warning-foreground: oklch(0.20 0.04 55);
+  --info:              oklch(0.55 0.16 245);
+  --info-foreground:   oklch(0.99 0.005 245);
 
   /* ── Secondary & Muted ──────────────────────────────────── */
-  --secondary:         oklch(0.95 0.008 80);    /* Soft stone tint */
+  --secondary:         oklch(0.95 0.008 80);
   --secondary-foreground: oklch(0.24 0.02 260);
   --muted:             oklch(0.95 0.008 80);
-  --muted-foreground:  oklch(0.48 0.015 260);   /* High-contrast readable grey */
+  --muted-foreground:  oklch(0.46 0.015 260);   /* Enhanced contrast grey */
 
   /* ── Accent & Destructive ───────────────────────────────── */
-  --accent:            oklch(0.94 0.015 55);    /* Soft amber wash */
+  --accent:            oklch(0.94 0.018 55);
   --accent-foreground: oklch(0.24 0.02 260);
-  --destructive:       oklch(0.58 0.22 25);     /* Precision crimson alert */
+  --destructive:       oklch(0.56 0.22 25);
 
   /* ── Borders & Focus Rings ──────────────────────────────── */
-  --border:            oklch(0.89 0.008 80);    /* Crisp 1px geometric border */
+  --border:            oklch(0.89 0.008 80);
   --input:             oklch(0.89 0.008 80);
-  --ring:              oklch(0.66 0.19 48);
+  --ring:              oklch(0.64 0.19 48);
 
   /* ── Charts & Telemetry ─────────────────────────────────── */
-  --chart-1:           oklch(0.66 0.19 48);     /* Solar Amber */
-  --chart-2:           oklch(0.62 0.17 155);    /* Telemetry Emerald */
-  --chart-3:           oklch(0.55 0.16 240);    /* Technical Blue */
-  --chart-4:           oklch(0.74 0.16 75);     /* Golden Ochre */
-  --chart-5:           oklch(0.58 0.22 25);     /* Alert Crimson */
+  --chart-1:           oklch(0.66 0.19 48);
+  --chart-2:           oklch(0.60 0.17 155);
+  --chart-3:           oklch(0.55 0.16 245);
+  --chart-4:           oklch(0.74 0.16 75);
+  --chart-5:           oklch(0.56 0.22 25);
 
   /* ── Geometry ───────────────────────────────────────────── */
   --radius: 0.75rem;
@@ -106,34 +118,42 @@
   /* ── Sidebar ────────────────────────────────────────────── */
   --sidebar:                   oklch(0.97 0.006 80);
   --sidebar-foreground:        oklch(0.16 0.02 260);
-  --sidebar-primary:           oklch(0.66 0.19 48);
+  --sidebar-primary:           oklch(0.64 0.19 48);
   --sidebar-primary-foreground: oklch(0.99 0.005 80);
   --sidebar-accent:            oklch(0.93 0.01 80);
   --sidebar-accent-foreground: oklch(0.24 0.02 260);
   --sidebar-border:            oklch(0.89 0.008 80);
-  --sidebar-ring:              oklch(0.66 0.19 48);
+  --sidebar-ring:              oklch(0.64 0.19 48);
 }
 
 .dark {
   /* ── Canvas & Foregrounds ───────────────────────────────── */
-  --background:        oklch(0.13 0.018 260);   /* Deep graphite console */
-  --foreground:        oklch(0.96 0.005 80);    /* Bright titanium text */
+  --background:        oklch(0.13 0.018 260);
+  --foreground:        oklch(0.96 0.005 80);
 
   /* ── Cards & Surfaces ──────────────────────────────────── */
-  --card:              oklch(0.17 0.022 260);   /* Elevated carbon surface */
+  --card:              oklch(0.17 0.022 260);
   --card-foreground:   oklch(0.96 0.005 80);
-  --popover:           oklch(0.17 0.022 260);
+  --popover:           oklch(0.18 0.022 260);
   --popover-foreground: oklch(0.96 0.005 80);
 
-  /* ── Primary ────────────────────────────────────────────── */
-  --primary:           oklch(0.72 0.19 48);     /* Glowing solar amber */
+  /* ── Primary — Glowing Solar Amber ──────────────────────── */
+  --primary:           oklch(0.72 0.19 48);
   --primary-foreground: oklch(0.13 0.018 260);
+
+  /* ── Semantic Status Tokens ─────────────────────────────── */
+  --success:           oklch(0.68 0.17 155);
+  --success-foreground: oklch(0.13 0.02 155);
+  --warning:           oklch(0.76 0.16 68);
+  --warning-foreground: oklch(0.15 0.02 55);
+  --info:              oklch(0.66 0.16 245);
+  --info-foreground:   oklch(0.13 0.02 245);
 
   /* ── Secondary & Muted ──────────────────────────────────── */
   --secondary:         oklch(0.22 0.02 260);
   --secondary-foreground: oklch(0.92 0.006 80);
   --muted:             oklch(0.22 0.02 260);
-  --muted-foreground:  oklch(0.64 0.015 260);
+  --muted-foreground:  oklch(0.66 0.015 260);
 
   /* ── Accent & Destructive ───────────────────────────────── */
   --accent:            oklch(0.22 0.02 260);
@@ -141,14 +161,14 @@
   --destructive:       oklch(0.66 0.21 25);
 
   /* ── Borders & Focus Rings ──────────────────────────────── */
-  --border:            oklch(0.25 0.02 260);
-  --input:             oklch(0.25 0.02 260);
+  --border:            oklch(0.26 0.02 260);
+  --input:             oklch(0.26 0.02 260);
   --ring:              oklch(0.72 0.19 48);
 
-  /* ── Charts ─────────────────────────────────────────────── */
+  /* ── Charts & Telemetry ─────────────────────────────────── */
   --chart-1:           oklch(0.72 0.19 48);
   --chart-2:           oklch(0.68 0.17 155);
-  --chart-3:           oklch(0.62 0.16 240);
+  --chart-3:           oklch(0.64 0.16 245);
   --chart-4:           oklch(0.80 0.16 75);
   --chart-5:           oklch(0.66 0.21 25);
 
@@ -159,8 +179,25 @@
   --sidebar-primary-foreground: oklch(0.13 0.018 260);
   --sidebar-accent:            oklch(0.22 0.02 260);
   --sidebar-accent-foreground: oklch(0.92 0.006 80);
-  --sidebar-border:            oklch(0.25 0.02 260);
+  --sidebar-border:            oklch(0.26 0.02 260);
   --sidebar-ring:              oklch(0.72 0.19 48);
+}
+
+/* ── Student Classroom Accent Harmony (Calm Telemetry Emerald) ─── */
+.portal-student {
+  --primary:           oklch(0.55 0.16 158);
+  --primary-foreground: oklch(0.99 0.005 158);
+  --ring:              oklch(0.55 0.16 158);
+  --accent:            oklch(0.94 0.02 158);
+  --accent-foreground: oklch(0.22 0.03 160);
+}
+
+.dark .portal-student {
+  --primary:           oklch(0.68 0.16 158);
+  --primary-foreground: oklch(0.13 0.02 158);
+  --ring:              oklch(0.68 0.16 158);
+  --accent:            oklch(0.22 0.03 160);
+  --accent-foreground: oklch(0.92 0.01 158);
 }
 
 @layer base {
@@ -169,9 +206,23 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
   }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
+  }
+}
+
+/* Respect user motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -184,7 +235,7 @@
   .bg-tech-grid {
     background-image: radial-gradient(
       circle at 1px 1px,
-      oklch(from var(--foreground) l c h / 0.08) 1px,
+      oklch(from var(--foreground) l c h / 0.075) 1px,
       transparent 0
     );
     background-size: 20px 20px;
@@ -192,10 +243,15 @@
 
   /* Linear engineering grid lines */
   .bg-tech-lines {
-    background-image: 
+    background-image:
       linear-gradient(to right, oklch(from var(--border) l c h / 0.5) 1px, transparent 1px),
       linear-gradient(to bottom, oklch(from var(--border) l c h / 0.5) 1px, transparent 1px);
     background-size: 32px 32px;
+  }
+
+  /* Tabular numerals for aligned KPIs, currency, and countdowns */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 
   /* Tactile interactive card with smooth hover elevation */
@@ -206,10 +262,10 @@
   }
   .tactile-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px -5px oklch(0 0 0 / 0.06), 0 8px 10px -6px oklch(0 0 0 / 0.04);
+    box-shadow: 0 10px 25px -5px oklch(0 0 0 / 0.07), 0 8px 10px -6px oklch(0 0 0 / 0.04);
   }
 
-  /* Amber subtle glow */
+  /* Subtle primary glow */
   .glow-amber {
     box-shadow: 0 0 20px -3px oklch(from var(--primary) l c h / 0.25);
   }
@@ -218,5 +274,14 @@
   .floating-dock {
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* Hide scrollbars cleanly for horizontal tab strips */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

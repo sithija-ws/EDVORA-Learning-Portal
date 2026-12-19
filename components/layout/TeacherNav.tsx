@@ -6,8 +6,9 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Users, Megaphone, LogOut, FileText, CreditCard } from "lucide-react";
+import { BookOpen, Users, Megaphone, LogOut, FileText, CreditCard, User } from "lucide-react";
 import { logout } from "@/actions/auth";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 const NAV_LINKS = [
   { href: "/dashboard", label: "Batches", icon: Users, exact: true },
@@ -77,6 +78,19 @@ export function TeacherNav() {
 
         {/* User Actions */}
         <div className="flex items-center gap-2">
+          <Link
+            href="/dashboard/profile"
+            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
+              pathname.startsWith("/dashboard/profile")
+                ? "border-primary/40 bg-primary/10 text-primary"
+                : "border-border/60 bg-background text-muted-foreground hover:border-primary/40 hover:bg-muted/60 hover:text-foreground"
+            }`}
+            title="Profile & Academy Code"
+          >
+            <User className="h-3.5 w-3.5" />
+            <span className="hidden md:inline">Profile</span>
+          </Link>
+          <ThemeToggle />
           <form action={logout}>
             <input type="hidden" name="portal" value="teacher" />
             <button

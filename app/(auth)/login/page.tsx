@@ -4,6 +4,7 @@
 import type { Metadata } from "next";
 import { PortalSelector } from "./_components/PortalSelector";
 import { CreditsFooter } from "@/components/layout/CreditsFooter";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 export const metadata: Metadata = {
   title: "Sign In – Edvora Learning Platform",
@@ -24,6 +25,9 @@ export default function LoginPage() {
         aria-hidden="true"
       />
 
+      <div className="absolute top-4 right-4 z-10">
+        <ThemeToggle />
+      </div>
       <div className="relative w-full max-w-lg space-y-6">
         {/* Brand Header */}
         <div className="space-y-3 text-center">

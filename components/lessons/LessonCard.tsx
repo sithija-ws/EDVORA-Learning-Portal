@@ -31,7 +31,7 @@ export function LessonCard({
     imageError || !lesson.thumbnail_url ? fallbackThumbnail : lesson.thumbnail_url;
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-md">
+    <div className="tactile-card group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs hover:border-primary/50">
       {/* Thumbnail — 16:9 */}
       <Link href={href} className="relative block aspect-video w-full overflow-hidden bg-zinc-950">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -65,7 +65,7 @@ export function LessonCard({
         {/* Batch badges */}
         {batches.length > 0 && (
           <div className="mb-2 flex flex-wrap gap-1">
-            {batches.map((b) => (
+            {batches.slice(0, 3).map((b) => (
               <Badge
                 key={b.id}
                 variant="outline"
@@ -74,6 +74,14 @@ export function LessonCard({
                 {b.name}
               </Badge>
             ))}
+            {batches.length > 3 && (
+              <Badge
+                variant="outline"
+                className="text-[10px] font-mono font-semibold text-muted-foreground"
+              >
+                +{batches.length - 3}
+              </Badge>
+            )}
           </div>
         )}
 
