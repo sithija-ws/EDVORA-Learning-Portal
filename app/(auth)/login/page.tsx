@@ -1,35 +1,30 @@
 // app/(auth)/login/page.tsx
-// Modern, ultra-clean login portal — streamlined, attractive, zero clutter.
+// Clean SaaS portal selector gateway directing Students and Teachers to their tailored sign-in screens.
 
 import type { Metadata } from "next";
-import { LoginForm } from "./_components/LoginForm";
+import { PortalSelector } from "./_components/PortalSelector";
 import { CreditsFooter } from "@/components/layout/CreditsFooter";
 
 export const metadata: Metadata = {
-  title: "Sign In – Edvora",
-  description: "Sign in to access your tuition batch.",
+  title: "Sign In – Edvora Learning Platform",
+  description: "Choose your Edvora portal — Student Classroom or Teacher Academy Console.",
 };
 
 export default function LoginPage() {
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background px-4 py-12">
-      {/* Blueprint technical coordinate grid background */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-tech-grid opacity-35"
-        aria-hidden="true"
-      />
-
-      {/* Subtle ambient lighting */}
+      {/* Subtle engineering background grid & ambient accents */}
+      <div className="pointer-events-none absolute inset-0 bg-tech-grid opacity-35" aria-hidden="true" />
       <div
         className="pointer-events-none absolute -top-40 -right-40 h-96 w-96 rounded-full bg-primary/10 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-primary/5 blur-3xl"
+        className="pointer-events-none absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl"
         aria-hidden="true"
       />
 
-      <div className="relative w-full max-w-sm space-y-6">
+      <div className="relative w-full max-w-lg space-y-6">
         {/* Brand Header */}
         <div className="space-y-3 text-center">
           <div className="relative mx-auto flex h-16 w-16 items-center justify-center transition-transform hover:scale-105">
@@ -42,21 +37,18 @@ export default function LoginPage() {
           </div>
 
           <div className="space-y-1">
-            <h1 className="text-2xl font-black tracking-tight text-foreground">
-              Edvora
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground">
+              Welcome to Edvora
             </h1>
-            <p className="text-xs text-muted-foreground">
-              Welcome back. Sign in to your account.
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              Select your portal below to continue to your classroom or academy workspace.
             </p>
           </div>
         </div>
 
-        {/* Login Card */}
-        <div className="rounded-3xl border border-border/80 bg-card/90 p-6 sm:p-7 shadow-xl shadow-black/5 backdrop-blur-xl">
-          <LoginForm />
-        </div>
+        {/* Portal Selection Cards */}
+        <PortalSelector />
 
-        {/* Subtle Minimal Footer & Credits */}
         <div className="pt-2">
           <CreditsFooter variant="minimal" />
         </div>

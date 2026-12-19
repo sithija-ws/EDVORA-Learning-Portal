@@ -78,6 +78,7 @@ export function TeacherNav() {
         {/* User Actions */}
         <div className="flex items-center gap-2">
           <form action={logout}>
+            <input type="hidden" name="portal" value="teacher" />
             <button
               type="submit"
               className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-border/60 bg-background px-3 text-xs font-semibold text-muted-foreground transition-all hover:border-destructive/40 hover:bg-destructive/5 hover:text-destructive active:scale-95"

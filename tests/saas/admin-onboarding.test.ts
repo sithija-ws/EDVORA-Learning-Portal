@@ -343,4 +343,22 @@ describe("Phase 4A: Portal Route & Middleware Redirection Contracts", () => {
       "Must redirect /register to /teacher/register with HTTP 308"
     );
   });
+
+  it("Middleware allows next-action Server Actions before !hasAuthCookie redirect", () => {
+    const middlewarePath = path.resolve(process.cwd(), "middleware.ts");
+    const middlewareSource = fs.readFileSync(middlewarePath, "utf-8");
+    const nextActionIdx = middlewareSource.indexOf('request.headers.get("next-action")');
+    const noCookieIdx = middlewareSource.indexOf("if (!hasAuthCookie)");
+
+    assert.ok(nextActionIdx !== -1, "Middleware must handle next-action requests");
+    assert.ok(noCookieIdx !== -1, "Middleware must check !hasAuthCookie");
+    assert.ok(
+      nextActionIdx < noCookieIdx,
+      "next-action fast-path must execute before !hasAuthCookie redirect to prevent Server Action HTML 307 responses"
+    );
+    assert.ok(
+      middlewareSource.includes("c.value.trim().length > 0"),
+      "hasAuthCookie must ignore empty/deleted auth cookies"
+    );
+  });
 });

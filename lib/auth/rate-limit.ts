@@ -109,6 +109,30 @@ export function hashRateLimitKey(key: string): string {
     .digest("hex");
 }
 
+/**
+ * Formats unknown runtime/PostgREST error objects into readable log messages
+ * without leaking sensitive payload values.
+ */
+function formatRateLimitError(err: unknown): string {
+  if (err instanceof Error) {
+    return err.message;
+  }
+  if (err && typeof err === "object") {
+    const record = err as Record<string, unknown>;
+    const code = typeof record.code === "string" ? record.code : "";
+    const message = typeof record.message === "string" ? record.message : "";
+    if (code || message) {
+      return [code, message].filter(Boolean).join(": ");
+    }
+    try {
+      return JSON.stringify(err);
+    } catch {
+      return "Unknown object error";
+    }
+  }
+  return String(err);
+}
+
 // ─── Public Rate Limiting API (Strict Fail-Closed) ─────────────────────────────
 
 /**
@@ -157,7 +181,7 @@ export async function checkRateLimit(
     // Log sanitized error identifier without exposing raw credentials or IP addresses
     console.error(
       `[RATE_LIMIT_FAIL_CLOSED] check_rate_limit service error for key_hash=${keyHash}: ${
-        err instanceof Error ? err.message : String(err)
+        formatRateLimitError(err)
       }`
     );
     // Strict Fail-Closed: Deny authentication when verification cannot be completed
@@ -216,7 +240,7 @@ export async function recordFailedAttempt(
   } catch (err: unknown) {
     console.error(
       `[RATE_LIMIT_FAIL_CLOSED] record_failed_rate_limit_attempt service error for key_hash=${keyHash}: ${
-        err instanceof Error ? err.message : String(err)
+        formatRateLimitError(err)
       }`
     );
     return {
@@ -249,7 +273,7 @@ export async function resetRateLimit(
     // Non-fatal if reset fails, but log safely for observability
     console.error(
       `[RATE_LIMIT_RESET_ERROR] reset_rate_limit service error for key_hash=${keyHash}: ${
-        err instanceof Error ? err.message : String(err)
+        formatRateLimitError(err)
       }`
     );
   }

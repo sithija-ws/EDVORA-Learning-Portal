@@ -25,6 +25,9 @@ import {
   ROLES,
   ROLE_HOME,
   LOGIN_PATH,
+  STUDENT_LOGIN_PATH,
+  TEACHER_LOGIN_PATH,
+  ADMIN_LOGIN_PATH,
   DISABLED_PATH,
   ADMIN_DASHBOARD_PATH,
 } from "@/lib/constants";
@@ -405,18 +408,34 @@ export async function login(
   redirect(targetPath);
 }
 
+const LOGOUT_REDIRECT_MAP = {
+  teacher: TEACHER_LOGIN_PATH,
+  student: STUDENT_LOGIN_PATH,
+  admin: ADMIN_LOGIN_PATH,
+} as const;
+
 /**
- * Signs the user out, clearing session and hint cookies, and redirects to /login.
+ * Signs the user out, clearing session and hint cookies, and redirects to their portal login.
  */
-export async function logout(): Promise<void> {
+export async function logout(formData?: FormData): Promise<void> {
+  const rawPortal = formData?.get("portal");
+  const targetLoginPath =
+    typeof rawPortal === "string" && rawPortal in LOGOUT_REDIRECT_MAP
+      ? LOGOUT_REDIRECT_MAP[rawPortal as keyof typeof LOGOUT_REDIRECT_MAP]
+      : LOGIN_PATH;
+
   const cookieStore = await cookies();
   cookieStore.delete("edvora-role");
   cookieStore.delete("edvora-active");
   cookieStore.delete("edvora-tenant");
 
-  const supabase = await createServerClient();
-  await supabase.auth.signOut();
-  redirect(LOGIN_PATH);
+  try {
+    const supabase = await createServerClient();
+    await supabase.auth.signOut();
+  } catch {
+    // Proceed with local cookie cleanup and redirect even if remote sign-out fails
+  }
+  redirect(targetLoginPath);
 }
 
 /**
@@ -776,20 +795,40 @@ export async function adminLogin(
 
 /**
  * Dedicated teacher login portal action.
+ * Validates that the input is an educator email address before delegating to login().
  */
 export async function teacherLogin(
   prevState: ActionResult<string> | null,
   formData: FormData
 ): Promise<ActionResult<string>> {
+  const rawUsername = formData.get("username");
+  const identifier = typeof rawUsername === "string" ? rawUsername.trim() : "";
+  if (identifier && !identifier.includes("@")) {
+    return {
+      success: false,
+      data: null,
+      error: "Please enter your registered teacher email address, or sign in via the Student Portal.",
+    };
+  }
   return login(prevState, formData);
 }
 
 /**
  * Dedicated student login portal action.
+ * Guides educator email addresses to the Teacher Portal rather than failing ambiguously.
  */
 export async function studentLogin(
   prevState: ActionResult<string> | null,
   formData: FormData
 ): Promise<ActionResult<string>> {
+  const rawUsername = formData.get("username");
+  const identifier = typeof rawUsername === "string" ? rawUsername.trim() : "";
+  if (identifier.includes("@")) {
+    return {
+      success: false,
+      data: null,
+      error: "Students sign in with a username, not an email. Teachers should use the Teacher Portal.",
+    };
+  }
   return login(prevState, formData);
 }

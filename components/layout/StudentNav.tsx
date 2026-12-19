@@ -77,6 +77,7 @@ export function StudentNav() {
 
           {/* User Sign Out */}
           <form action={logout}>
+            <input type="hidden" name="portal" value="student" />
             <button
               type="submit"
               className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-border/60 bg-background px-3 text-xs font-semibold text-muted-foreground transition-all hover:border-destructive/40 hover:bg-destructive/5 hover:text-destructive active:scale-95"
@@ -105,6 +106,7 @@ export function StudentNav() {
           </Link>
 
           <form action={logout}>
+            <input type="hidden" name="portal" value="student" />
             <button
               type="submit"
               className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-border/50 text-muted-foreground hover:text-destructive transition-colors"

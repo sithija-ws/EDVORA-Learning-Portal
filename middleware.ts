@@ -58,10 +58,23 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
     return LOGIN_PATH;
   };
 
-  // ── Performance Fast-Path 1: No Session Cookies ──────────────────────────
+  // ── Performance Fast-Path 1: Server Action Requests ──────────────────────
+  // Always let Next.js Server Actions reach the action handler instead of returning
+  // an HTML 307 redirect from edge middleware (which causes "unexpected response" errors).
+  // Every Server Action independently enforces authentication and authorization server-side.
+  if (request.headers.get("next-action")) {
+    return NextResponse.next();
+  }
+
+  // ── Performance Fast-Path 2: No Session Cookies ──────────────────────────
   const hasAuthCookie = request.cookies
     .getAll()
-    .some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
+    .some(
+      (c) =>
+        c.name.startsWith("sb-") &&
+        c.name.includes("-auth-token") &&
+        c.value.trim().length > 0
+    );
 
   if (!hasAuthCookie) {
     if (!isPublicRoute) {
@@ -69,11 +82,6 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
       url.pathname = getUnauthenticatedRedirect(pathname);
       return NextResponse.redirect(url);
     }
-    return NextResponse.next();
-  }
-
-  // ── Performance Fast-Path 2: Server Action Requests ──────────────────────
-  if (request.headers.get("next-action")) {
     return NextResponse.next();
   }
 
